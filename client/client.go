@@ -8,9 +8,9 @@ import (
 	antchainutil "github.com/antchain-openapi-sdk-go/antchain-util/service"
 )
 
-/**
- * Model for initing client
- */
+// Description:
+//
+// Model for initing client
 type Config struct {
 	// accesskey id
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
@@ -19,26 +19,66 @@ type Config struct {
 	// security token
 	SecurityToken *string `json:"securityToken,omitempty" xml:"securityToken,omitempty"`
 	// http protocol
+	//
+	// example:
+	//
+	// http
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
 	// read timeout
+	//
+	// example:
+	//
+	// 10
 	ReadTimeout *int `json:"readTimeout,omitempty" xml:"readTimeout,omitempty"`
 	// connect timeout
+	//
+	// example:
+	//
+	// 10
 	ConnectTimeout *int `json:"connectTimeout,omitempty" xml:"connectTimeout,omitempty"`
 	// http proxy
+	//
+	// example:
+	//
+	// http://localhost
 	HttpProxy *string `json:"httpProxy,omitempty" xml:"httpProxy,omitempty"`
 	// https proxy
+	//
+	// example:
+	//
+	// https://localhost
 	HttpsProxy *string `json:"httpsProxy,omitempty" xml:"httpsProxy,omitempty"`
 	// endpoint
+	//
+	// example:
+	//
+	// cs.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
 	// proxy white list
+	//
+	// example:
+	//
+	// http://localhost
 	NoProxy *string `json:"noProxy,omitempty" xml:"noProxy,omitempty"`
 	// max idle conns
+	//
+	// example:
+	//
+	// 3
 	MaxIdleConns *int `json:"maxIdleConns,omitempty" xml:"maxIdleConns,omitempty"`
 	// user agent
+	//
+	// example:
+	//
+	// Alibabacloud/1
 	UserAgent *string `json:"userAgent,omitempty" xml:"userAgent,omitempty"`
 	// socks5 proxy
 	Socks5Proxy *string `json:"socks5Proxy,omitempty" xml:"socks5Proxy,omitempty"`
 	// socks5 network
+	//
+	// example:
+	//
+	// TCP
 	Socks5NetWork *string `json:"socks5NetWork,omitempty" xml:"socks5NetWork,omitempty"`
 	// 长链接最大空闲时长
 	MaxIdleTimeMillis *int `json:"maxIdleTimeMillis,omitempty" xml:"maxIdleTimeMillis,omitempty"`
@@ -151,12 +191,24 @@ func (s *Config) SetMaxRequestsPerHost(v int) *Config {
 // 分账通知明细
 type SettleOrderRoyaltyDetail struct {
 	// 分账金额，单位：分
+	// example:
+	//
+	// 100
 	Amount *int64 `json:"amount,omitempty" xml:"amount,omitempty" require:"true"`
 	// 分账执行时间
+	// example:
+	//
+	// 2021-07-30 12:00:00
 	ExecuteTime *string `json:"execute_time,omitempty" xml:"execute_time,omitempty" require:"true"`
 	// 分账转出账号
+	// example:
+	//
+	// 2088111111111111
 	TransOutAccount *string `json:"trans_out_account,omitempty" xml:"trans_out_account,omitempty" require:"true"`
 	// 分账转入账号
+	// example:
+	//
+	// 2088111111111111
 	TransInAccount *string `json:"trans_in_account,omitempty" xml:"trans_in_account,omitempty" require:"true"`
 }
 
@@ -191,8 +243,14 @@ func (s *SettleOrderRoyaltyDetail) SetTransInAccount(v string) *SettleOrderRoyal
 // 发放订单明细
 type GrantOrderDetail struct {
 	// 券编码
+	// example:
+	//
+	// 1798234932684395
 	VoucherCode *string `json:"voucher_code,omitempty" xml:"voucher_code,omitempty" require:"true"`
 	// 发放扩展信息
+	// example:
+	//
+	// {"supplierSettlePrice": 10.00,"supplierChannelNo": "alipay","rightsName": "28元抵扣券","outRightsCode": "1767506545030770701"}
 	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
 }
 
@@ -218,28 +276,6 @@ type CallbackOrderSettlementRequest struct {
 	// OAuth模式下的授权token
 	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
 	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
-	// ASYNC_SETTLE_RESULT ：异步分账结果
-	MsgType *string `json:"msg_type,omitempty" xml:"msg_type,omitempty" require:"true"`
-	// 支付交易号
-	TradeNo *string `json:"trade_no,omitempty" xml:"trade_no,omitempty" require:"true"`
-	// 分账金额，单位分
-	SplitAmount *int64 `json:"split_amount,omitempty" xml:"split_amount,omitempty" require:"true"`
-	// 分账受理单号
-	SettleNo *string `json:"settle_no,omitempty" xml:"settle_no,omitempty" require:"true"`
-	// 分账受理时间
-	SplitRequestTime *string `json:"split_request_time,omitempty" xml:"split_request_time,omitempty" require:"true"`
-	// 分账通知明细
-	SplitDetailList []*SettleOrderRoyaltyDetail `json:"split_detail_list,omitempty" xml:"split_detail_list,omitempty" require:"true" type:"Repeated"`
-	// 扩展参数
-	ExtInfo *string `json:"ext_info,omitempty" xml:"ext_info,omitempty"`
-	// 消息唯一性判断，重试msgId不变
-	MsgId *string `json:"msg_id,omitempty" xml:"msg_id,omitempty" require:"true"`
-	// 外部订单号(同一个outProductId唯一)
-	OutOrderNo *string `json:"out_order_no,omitempty" xml:"out_order_no,omitempty" require:"true"`
-	// 分账状态，SUCCESS成功，FAIL失败
-	SplitStatus *string `json:"split_status,omitempty" xml:"split_status,omitempty" require:"true"`
-	// 分账失败原因，条件返回：splitStatus=FAIL 返回
-	SplitFailReason *string `json:"split_fail_reason,omitempty" xml:"split_fail_reason,omitempty"`
 }
 
 func (s CallbackOrderSettlementRequest) String() string {
@@ -260,61 +296,6 @@ func (s *CallbackOrderSettlementRequest) SetProductInstanceId(v string) *Callbac
 	return s
 }
 
-func (s *CallbackOrderSettlementRequest) SetMsgType(v string) *CallbackOrderSettlementRequest {
-	s.MsgType = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetTradeNo(v string) *CallbackOrderSettlementRequest {
-	s.TradeNo = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSplitAmount(v int64) *CallbackOrderSettlementRequest {
-	s.SplitAmount = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSettleNo(v string) *CallbackOrderSettlementRequest {
-	s.SettleNo = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSplitRequestTime(v string) *CallbackOrderSettlementRequest {
-	s.SplitRequestTime = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSplitDetailList(v []*SettleOrderRoyaltyDetail) *CallbackOrderSettlementRequest {
-	s.SplitDetailList = v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetExtInfo(v string) *CallbackOrderSettlementRequest {
-	s.ExtInfo = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetMsgId(v string) *CallbackOrderSettlementRequest {
-	s.MsgId = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetOutOrderNo(v string) *CallbackOrderSettlementRequest {
-	s.OutOrderNo = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSplitStatus(v string) *CallbackOrderSettlementRequest {
-	s.SplitStatus = &v
-	return s
-}
-
-func (s *CallbackOrderSettlementRequest) SetSplitFailReason(v string) *CallbackOrderSettlementRequest {
-	s.SplitFailReason = &v
-	return s
-}
-
 type CallbackOrderSettlementResponse struct {
 	// 请求唯一ID，用于链路跟踪和问题排查
 	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
@@ -322,8 +303,6 @@ type CallbackOrderSettlementResponse struct {
 	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
 	// 异常信息的文本描述
 	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
-	// 同步结果 success 同步成功,失败：fail
-	Result *string `json:"result,omitempty" xml:"result,omitempty"`
 }
 
 func (s CallbackOrderSettlementResponse) String() string {
@@ -349,7 +328,106 @@ func (s *CallbackOrderSettlementResponse) SetResultMsg(v string) *CallbackOrderS
 	return s
 }
 
-func (s *CallbackOrderSettlementResponse) SetResult(v string) *CallbackOrderSettlementResponse {
+type CallbackGesaasOrderRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// PAY_RESULT_MSG：支付结果通知
+	// SETTLE_SPLIT_RESULT_MSG ：分账结果通知
+	// REFUND_SPLIT_RESULT_MSG：退款退分账结果通知
+	MsgType *string `json:"msg_type,omitempty" xml:"msg_type,omitempty" require:"true"`
+	// 消息唯一性判断，失败重试msgId不变
+	// 即使消息重投、该字段也不会变动
+	MsgId *string `json:"msg_id,omitempty" xml:"msg_id,omitempty" require:"true"`
+	// traceId， 每一次投递生成唯一id
+	// 消息重投后、该字段会变化
+	TraceId *string `json:"trace_id,omitempty" xml:"trace_id,omitempty" require:"true"`
+	// 订单所属商户的社会信用代码
+	MerchantId *string `json:"merchant_id,omitempty" xml:"merchant_id,omitempty" require:"true"`
+	// 类型；JSONString字符串
+	// 说明：根据不同的msgType类型，messageBody说明如下
+	MessageBody *string `json:"message_body,omitempty" xml:"message_body,omitempty" require:"true"`
+}
+
+func (s CallbackGesaasOrderRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CallbackGesaasOrderRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CallbackGesaasOrderRequest) SetAuthToken(v string) *CallbackGesaasOrderRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetProductInstanceId(v string) *CallbackGesaasOrderRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetMsgType(v string) *CallbackGesaasOrderRequest {
+	s.MsgType = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetMsgId(v string) *CallbackGesaasOrderRequest {
+	s.MsgId = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetTraceId(v string) *CallbackGesaasOrderRequest {
+	s.TraceId = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetMerchantId(v string) *CallbackGesaasOrderRequest {
+	s.MerchantId = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderRequest) SetMessageBody(v string) *CallbackGesaasOrderRequest {
+	s.MessageBody = &v
+	return s
+}
+
+type CallbackGesaasOrderResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 同步结果
+	// success 为同步成功其他均为失败
+	Result *string `json:"result,omitempty" xml:"result,omitempty"`
+}
+
+func (s CallbackGesaasOrderResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CallbackGesaasOrderResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CallbackGesaasOrderResponse) SetReqMsgId(v string) *CallbackGesaasOrderResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderResponse) SetResultCode(v string) *CallbackGesaasOrderResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderResponse) SetResultMsg(v string) *CallbackGesaasOrderResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *CallbackGesaasOrderResponse) SetResult(v string) *CallbackGesaasOrderResponse {
 	s.Result = &v
 	return s
 }
@@ -831,10 +909,11 @@ type Client struct {
 	MaxRequestsPerHost      *int
 }
 
-/**
- * Init client with Config
- * @param config config contains the necessary information to create a client
- */
+// Description:
+//
+// # Init client with Config
+//
+// @param config - config contains the necessary information to create a client
 func NewClient(config *Config) (*Client, error) {
 	client := new(Client)
 	err := client.Init(config)
@@ -842,7 +921,7 @@ func NewClient(config *Config) (*Client, error) {
 }
 
 func (client *Client) Init(config *Config) (_err error) {
-	if tea.BoolValue(util.IsUnset(tea.ToMap(config))) {
+	if tea.BoolValue(util.IsUnset(config)) {
 		_err = tea.NewSDKError(map[string]interface{}{
 			"code":    "ParameterMissing",
 			"message": "'config' can not be unset",
@@ -871,16 +950,23 @@ func (client *Client) Init(config *Config) (_err error) {
 	return nil
 }
 
-/**
- * Encapsulate the request and invoke the network
- * @param action api name
- * @param protocol http or https
- * @param method e.g. GET
- * @param pathname pathname of every api
- * @param request which contains request params
- * @param runtime which controls some details of call api, such as retry times
- * @return the response
- */
+// Description:
+//
+// # Encapsulate the request and invoke the network
+//
+// @param action - api name
+//
+// @param protocol - http or https
+//
+// @param method - e.g. GET
+//
+// @param pathname - pathname of every api
+//
+// @param request - which contains request params
+//
+// @param runtime - which controls some details of call api, such as retry times
+//
+// @return the response
 func (client *Client) DoRequest(version *string, action *string, protocol *string, method *string, pathname *string, request map[string]interface{}, headers map[string]*string, runtime *util.RuntimeOptions) (_result map[string]interface{}, _err error) {
 	_err = tea.Validate(runtime)
 	if _err != nil {
@@ -931,7 +1017,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.4"),
+				"sdk_version":      tea.String("1.1.9"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -989,10 +1075,11 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 	return _resp, _err
 }
 
-/**
- * Description: 分账结果通知第三方
- * Summary: 分账结果通知第三方
- */
+// Description:
+//
+// Description: 分账结果通知第三方(废弃)
+//
+// Summary: 分账结果通知第三方(废弃)
 func (client *Client) CallbackOrderSettlement(request *CallbackOrderSettlementRequest) (_result *CallbackOrderSettlementResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -1005,10 +1092,11 @@ func (client *Client) CallbackOrderSettlement(request *CallbackOrderSettlementRe
 	return _result, _err
 }
 
-/**
- * Description: 分账结果通知第三方
- * Summary: 分账结果通知第三方
- */
+// Description:
+//
+// Description: 分账结果通知第三方(废弃)
+//
+// Summary: 分账结果通知第三方(废弃)
 func (client *Client) CallbackOrderSettlementEx(request *CallbackOrderSettlementRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CallbackOrderSettlementResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -1023,10 +1111,47 @@ func (client *Client) CallbackOrderSettlementEx(request *CallbackOrderSettlement
 	return _result, _err
 }
 
-/**
- * Description: 权益中心权益券状态推送
- * Summary: 券状态推送
- */
+// Description:
+//
+// Description: 权益SaaS-订单回调通知SPI
+//
+// Summary: 权益SaaS-订单回调通知SPI
+func (client *Client) CallbackGesaasOrder(request *CallbackGesaasOrderRequest) (_result *CallbackGesaasOrderResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CallbackGesaasOrderResponse{}
+	_body, _err := client.CallbackGesaasOrderEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 权益SaaS-订单回调通知SPI
+//
+// Summary: 权益SaaS-订单回调通知SPI
+func (client *Client) CallbackGesaasOrderEx(request *CallbackGesaasOrderRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CallbackGesaasOrderResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &CallbackGesaasOrderResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.gesaas.order.callback"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 权益中心权益券状态推送
+//
+// Summary: 券状态推送
 func (client *Client) PushRightsprodVoucher(request *PushRightsprodVoucherRequest) (_result *PushRightsprodVoucherResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -1039,10 +1164,11 @@ func (client *Client) PushRightsprodVoucher(request *PushRightsprodVoucherReques
 	return _result, _err
 }
 
-/**
- * Description: 权益中心权益券状态推送
- * Summary: 券状态推送
- */
+// Description:
+//
+// Description: 权益中心权益券状态推送
+//
+// Summary: 券状态推送
 func (client *Client) PushRightsprodVoucherEx(request *PushRightsprodVoucherRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PushRightsprodVoucherResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -1057,10 +1183,11 @@ func (client *Client) PushRightsprodVoucherEx(request *PushRightsprodVoucherRequ
 	return _result, _err
 }
 
-/**
- * Description: 权益中心券状态变更回调通知
- * Summary: 权益中心券状态变更回调通知
- */
+// Description:
+//
+// Description: 权益中心券状态变更回调通知
+//
+// Summary: 权益中心券状态变更回调通知
 func (client *Client) CallbackRightsprodStatus(request *CallbackRightsprodStatusRequest) (_result *CallbackRightsprodStatusResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -1073,10 +1200,11 @@ func (client *Client) CallbackRightsprodStatus(request *CallbackRightsprodStatus
 	return _result, _err
 }
 
-/**
- * Description: 权益中心券状态变更回调通知
- * Summary: 权益中心券状态变更回调通知
- */
+// Description:
+//
+// Description: 权益中心券状态变更回调通知
+//
+// Summary: 权益中心券状态变更回调通知
 func (client *Client) CallbackRightsprodStatusEx(request *CallbackRightsprodStatusRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CallbackRightsprodStatusResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -1091,10 +1219,11 @@ func (client *Client) CallbackRightsprodStatusEx(request *CallbackRightsprodStat
 	return _result, _err
 }
 
-/**
- * Description: 券操作回调通知
- * Summary: 券操作回调通知
- */
+// Description:
+//
+// Description: 券操作回调通知
+//
+// Summary: 券操作回调通知
 func (client *Client) CallbackRightsprodOperation(request *CallbackRightsprodOperationRequest) (_result *CallbackRightsprodOperationResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -1107,10 +1236,11 @@ func (client *Client) CallbackRightsprodOperation(request *CallbackRightsprodOpe
 	return _result, _err
 }
 
-/**
- * Description: 券操作回调通知
- * Summary: 券操作回调通知
- */
+// Description:
+//
+// Description: 券操作回调通知
+//
+// Summary: 券操作回调通知
 func (client *Client) CallbackRightsprodOperationEx(request *CallbackRightsprodOperationRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CallbackRightsprodOperationResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
@@ -1125,10 +1255,11 @@ func (client *Client) CallbackRightsprodOperationEx(request *CallbackRightsprodO
 	return _result, _err
 }
 
-/**
- * Description: 权益供应商权益发放spi
- * Summary: 权益供应商权益发放spi
- */
+// Description:
+//
+// Description: 权益供应商权益发放spi
+//
+// Summary: 权益供应商权益发放spi
 func (client *Client) PushRightsprodGrantrights(request *PushRightsprodGrantrightsRequest) (_result *PushRightsprodGrantrightsResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -1141,10 +1272,11 @@ func (client *Client) PushRightsprodGrantrights(request *PushRightsprodGrantrigh
 	return _result, _err
 }
 
-/**
- * Description: 权益供应商权益发放spi
- * Summary: 权益供应商权益发放spi
- */
+// Description:
+//
+// Description: 权益供应商权益发放spi
+//
+// Summary: 权益供应商权益发放spi
 func (client *Client) PushRightsprodGrantrightsEx(request *PushRightsprodGrantrightsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PushRightsprodGrantrightsResponse, _err error) {
 	_err = util.ValidateModel(request)
 	if _err != nil {
