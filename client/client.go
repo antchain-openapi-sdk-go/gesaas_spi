@@ -1107,6 +1107,146 @@ func (s *QueryRightsprodConfigResponse) SetDescription(v string) *QueryRightspro
 	return s
 }
 
+type QueryRightsprodVoucherRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 供应商权益编码
+	SupplyRightsCode *string `json:"supply_rights_code,omitempty" xml:"supply_rights_code,omitempty" require:"true"`
+	// 权益实例
+	VoucherCode *string `json:"voucher_code,omitempty" xml:"voucher_code,omitempty" require:"true"`
+}
+
+func (s QueryRightsprodVoucherRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRightsprodVoucherRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRightsprodVoucherRequest) SetAuthToken(v string) *QueryRightsprodVoucherRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherRequest) SetProductInstanceId(v string) *QueryRightsprodVoucherRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherRequest) SetSupplyRightsCode(v string) *QueryRightsprodVoucherRequest {
+	s.SupplyRightsCode = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherRequest) SetVoucherCode(v string) *QueryRightsprodVoucherRequest {
+	s.VoucherCode = &v
+	return s
+}
+
+type QueryRightsprodVoucherResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 用户ID
+	UserId *string `json:"user_id,omitempty" xml:"user_id,omitempty"`
+	// 用户手机号
+	PhoneNumber *string `json:"phone_number,omitempty" xml:"phone_number,omitempty"`
+	// 用户openId
+	OpenId *string `json:"open_id,omitempty" xml:"open_id,omitempty"`
+	// 应用ID
+	AppId *string `json:"app_id,omitempty" xml:"app_id,omitempty"`
+	// 供应商权益编码
+	SupplyRightsCode *string `json:"supply_rights_code,omitempty" xml:"supply_rights_code,omitempty"`
+	// 权益实例ID
+	VoucherCode *string `json:"voucher_code,omitempty" xml:"voucher_code,omitempty"`
+	// 权益名称
+	RightsName *string `json:"rights_name,omitempty" xml:"rights_name,omitempty"`
+	// 权益面额
+	FaceAmount *string `json:"face_amount,omitempty" xml:"face_amount,omitempty"`
+	// 剩余可用金额
+	AvailableAmount *string `json:"available_amount,omitempty" xml:"available_amount,omitempty"`
+	// 权益实例状态
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s QueryRightsprodVoucherResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRightsprodVoucherResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRightsprodVoucherResponse) SetReqMsgId(v string) *QueryRightsprodVoucherResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetResultCode(v string) *QueryRightsprodVoucherResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetResultMsg(v string) *QueryRightsprodVoucherResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetUserId(v string) *QueryRightsprodVoucherResponse {
+	s.UserId = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetPhoneNumber(v string) *QueryRightsprodVoucherResponse {
+	s.PhoneNumber = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetOpenId(v string) *QueryRightsprodVoucherResponse {
+	s.OpenId = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetAppId(v string) *QueryRightsprodVoucherResponse {
+	s.AppId = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetSupplyRightsCode(v string) *QueryRightsprodVoucherResponse {
+	s.SupplyRightsCode = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetVoucherCode(v string) *QueryRightsprodVoucherResponse {
+	s.VoucherCode = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetRightsName(v string) *QueryRightsprodVoucherResponse {
+	s.RightsName = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetFaceAmount(v string) *QueryRightsprodVoucherResponse {
+	s.FaceAmount = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetAvailableAmount(v string) *QueryRightsprodVoucherResponse {
+	s.AvailableAmount = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetStatus(v string) *QueryRightsprodVoucherResponse {
+	s.Status = &v
+	return s
+}
+
 type Client struct {
 	Endpoint                *string
 	RegionId                *string
@@ -1237,7 +1377,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.10"),
+				"sdk_version":      tea.String("1.1.11"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -1540,6 +1680,42 @@ func (client *Client) QueryRightsprodConfigEx(request *QueryRightsprodConfigRequ
 	}
 	_result = &QueryRightsprodConfigResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.rightsprod.config.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 获取具体权益实例的实时状态与基本信息
+//
+// Summary: 获取具体权益实例的实时状态与基本信息
+func (client *Client) QueryRightsprodVoucher(request *QueryRightsprodVoucherRequest) (_result *QueryRightsprodVoucherResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRightsprodVoucherResponse{}
+	_body, _err := client.QueryRightsprodVoucherEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 获取具体权益实例的实时状态与基本信息
+//
+// Summary: 获取具体权益实例的实时状态与基本信息
+func (client *Client) QueryRightsprodVoucherEx(request *QueryRightsprodVoucherRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRightsprodVoucherResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRightsprodVoucherResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.rightsprod.voucher.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
