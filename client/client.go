@@ -764,13 +764,17 @@ type PushRightsprodGrantrightsRequest struct {
 	// 商户编码
 	MerchantNo *string `json:"merchant_no,omitempty" xml:"merchant_no,omitempty"`
 	// 权益编码
-	RightsCode *string `json:"rights_code,omitempty" xml:"rights_code,omitempty" require:"true"`
+	SupplyRightsCode *string `json:"supply_rights_code,omitempty" xml:"supply_rights_code,omitempty" require:"true"`
 	// 发放数量，可根据权益信息grantMulti判断是否可发多张
 	GrantNum *int64 `json:"grant_num,omitempty" xml:"grant_num,omitempty"`
 	// 外部发放订单号
 	OutGrantOrderNo *string `json:"out_grant_order_no,omitempty" xml:"out_grant_order_no,omitempty" require:"true"`
 	// 发放扩展信息，如活动ID等信息，暂时可以不传
 	GrantInfo *string `json:"grant_info,omitempty" xml:"grant_info,omitempty"`
+	// 208898234892XXX01
+	OpenId *string `json:"open_id,omitempty" xml:"open_id,omitempty"`
+	// 应用ID
+	AppId *string `json:"app_id,omitempty" xml:"app_id,omitempty"`
 }
 
 func (s PushRightsprodGrantrightsRequest) String() string {
@@ -806,8 +810,8 @@ func (s *PushRightsprodGrantrightsRequest) SetMerchantNo(v string) *PushRightspr
 	return s
 }
 
-func (s *PushRightsprodGrantrightsRequest) SetRightsCode(v string) *PushRightsprodGrantrightsRequest {
-	s.RightsCode = &v
+func (s *PushRightsprodGrantrightsRequest) SetSupplyRightsCode(v string) *PushRightsprodGrantrightsRequest {
+	s.SupplyRightsCode = &v
 	return s
 }
 
@@ -823,6 +827,16 @@ func (s *PushRightsprodGrantrightsRequest) SetOutGrantOrderNo(v string) *PushRig
 
 func (s *PushRightsprodGrantrightsRequest) SetGrantInfo(v string) *PushRightsprodGrantrightsRequest {
 	s.GrantInfo = &v
+	return s
+}
+
+func (s *PushRightsprodGrantrightsRequest) SetOpenId(v string) *PushRightsprodGrantrightsRequest {
+	s.OpenId = &v
+	return s
+}
+
+func (s *PushRightsprodGrantrightsRequest) SetAppId(v string) *PushRightsprodGrantrightsRequest {
+	s.AppId = &v
 	return s
 }
 
@@ -884,6 +898,212 @@ func (s *PushRightsprodGrantrightsResponse) SetEffectTime(v string) *PushRightsp
 
 func (s *PushRightsprodGrantrightsResponse) SetOrderDetails(v []*GrantOrderDetail) *PushRightsprodGrantrightsResponse {
 	s.OrderDetails = v
+	return s
+}
+
+type QueryRightsprodConfigRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 权益供应商供应权益编码
+	SupplyRightsCode *string `json:"supply_rights_code,omitempty" xml:"supply_rights_code,omitempty" require:"true"`
+}
+
+func (s QueryRightsprodConfigRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRightsprodConfigRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRightsprodConfigRequest) SetAuthToken(v string) *QueryRightsprodConfigRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigRequest) SetProductInstanceId(v string) *QueryRightsprodConfigRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigRequest) SetSupplyRightsCode(v string) *QueryRightsprodConfigRequest {
+	s.SupplyRightsCode = &v
+	return s
+}
+
+type QueryRightsprodConfigResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 供应权益编码
+	SupplyRightsCode *string `json:"supply_rights_code,omitempty" xml:"supply_rights_code,omitempty"`
+	// 权益名称
+	RightsName *string `json:"rights_name,omitempty" xml:"rights_name,omitempty"`
+	// 权益类型
+	// 满减券:FULL_REDUCTION_COUPON
+	// 每满减券:EVERY_FULL_REDUCTION_COUPON
+	// 折扣券:DISCOUNT_COUPON
+	RightsType *string `json:"rights_type,omitempty" xml:"rights_type,omitempty"`
+	// 待发布:INIT
+	// 已上线:ONLINE
+	// 已暂停:PAUSED
+	// 已下线:OFFLINE
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 权益创建时间格式为yyyy-MM-dd HH:mm:ss
+	CreateTime *string `json:"create_time,omitempty" xml:"create_time,omitempty"`
+	// 权益发放开始时间
+	GrantStartTime *string `json:"grant_start_time,omitempty" xml:"grant_start_time,omitempty"`
+	// 权益发放截止时间
+	GrantEndTime *string `json:"grant_end_time,omitempty" xml:"grant_end_time,omitempty"`
+	// 生效时间类型 固定时间:1;领券后:0
+	ValidityTimeType *string `json:"validity_time_type,omitempty" xml:"validity_time_type,omitempty"`
+	// 生效时间 格式为yyyy-MM-dd HH:mm:ss
+	// 生效时间类型为 1 固定时间是必传
+	VoucherStartTime *string `json:"voucher_start_time,omitempty" xml:"voucher_start_time,omitempty"`
+	// 过期时间 格式为yyyy-MM-dd HH:mm:ss
+	// 生效时间类型为 1 固定时间是必传
+	VoucherEndTime *string `json:"voucher_end_time,omitempty" xml:"voucher_end_time,omitempty"`
+	// 生效时间类型：DAY/HOUR
+	// 当生效时间类型为0时 必传
+	ValidityTimeFormat *string `json:"validity_time_format,omitempty" xml:"validity_time_format,omitempty"`
+	// 生效时间数
+	// 生效时间类型 0时 必传
+	ValidityTime *int64 `json:"validity_time,omitempty" xml:"validity_time,omitempty"`
+	// 权益面额 单位：元
+	FaceAmount *string `json:"face_amount,omitempty" xml:"face_amount,omitempty"`
+	// 门槛金额单位：元
+	SillAmount *string `json:"sill_amount,omitempty" xml:"sill_amount,omitempty"`
+	// 折扣数 88折 对应为8.8
+	Discount *string `json:"discount,omitempty" xml:"discount,omitempty"`
+	// 最大优惠金额
+	MaxDiscountAmount *string `json:"max_discount_amount,omitempty" xml:"max_discount_amount,omitempty"`
+	// 券原始库存（最大发券数）
+	RightsNum *int64 `json:"rights_num,omitempty" xml:"rights_num,omitempty"`
+	// 总预算金额
+	TotalBudget *string `json:"total_budget,omitempty" xml:"total_budget,omitempty"`
+	// 使用描述
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+}
+
+func (s QueryRightsprodConfigResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryRightsprodConfigResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryRightsprodConfigResponse) SetReqMsgId(v string) *QueryRightsprodConfigResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetResultCode(v string) *QueryRightsprodConfigResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetResultMsg(v string) *QueryRightsprodConfigResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetSupplyRightsCode(v string) *QueryRightsprodConfigResponse {
+	s.SupplyRightsCode = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetRightsName(v string) *QueryRightsprodConfigResponse {
+	s.RightsName = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetRightsType(v string) *QueryRightsprodConfigResponse {
+	s.RightsType = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetStatus(v string) *QueryRightsprodConfigResponse {
+	s.Status = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetCreateTime(v string) *QueryRightsprodConfigResponse {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetGrantStartTime(v string) *QueryRightsprodConfigResponse {
+	s.GrantStartTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetGrantEndTime(v string) *QueryRightsprodConfigResponse {
+	s.GrantEndTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetValidityTimeType(v string) *QueryRightsprodConfigResponse {
+	s.ValidityTimeType = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetVoucherStartTime(v string) *QueryRightsprodConfigResponse {
+	s.VoucherStartTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetVoucherEndTime(v string) *QueryRightsprodConfigResponse {
+	s.VoucherEndTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetValidityTimeFormat(v string) *QueryRightsprodConfigResponse {
+	s.ValidityTimeFormat = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetValidityTime(v int64) *QueryRightsprodConfigResponse {
+	s.ValidityTime = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetFaceAmount(v string) *QueryRightsprodConfigResponse {
+	s.FaceAmount = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetSillAmount(v string) *QueryRightsprodConfigResponse {
+	s.SillAmount = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetDiscount(v string) *QueryRightsprodConfigResponse {
+	s.Discount = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetMaxDiscountAmount(v string) *QueryRightsprodConfigResponse {
+	s.MaxDiscountAmount = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetRightsNum(v int64) *QueryRightsprodConfigResponse {
+	s.RightsNum = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetTotalBudget(v string) *QueryRightsprodConfigResponse {
+	s.TotalBudget = &v
+	return s
+}
+
+func (s *QueryRightsprodConfigResponse) SetDescription(v string) *QueryRightsprodConfigResponse {
+	s.Description = &v
 	return s
 }
 
@@ -1017,7 +1237,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.9"),
+				"sdk_version":      tea.String("1.1.10"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -1284,6 +1504,42 @@ func (client *Client) PushRightsprodGrantrightsEx(request *PushRightsprodGrantri
 	}
 	_result = &PushRightsprodGrantrightsResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.rightsprod.grantrights.push"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 权益供应商 权益配置基本信息查询接口
+//
+// Summary: 权益供应商 权益配置基本信息查询接口
+func (client *Client) QueryRightsprodConfig(request *QueryRightsprodConfigRequest) (_result *QueryRightsprodConfigResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryRightsprodConfigResponse{}
+	_body, _err := client.QueryRightsprodConfigEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 权益供应商 权益配置基本信息查询接口
+//
+// Summary: 权益供应商 权益配置基本信息查询接口
+func (client *Client) QueryRightsprodConfigEx(request *QueryRightsprodConfigRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryRightsprodConfigResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &QueryRightsprodConfigResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.gesaasspi.rightsprod.config.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
