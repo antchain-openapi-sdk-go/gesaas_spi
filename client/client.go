@@ -1172,6 +1172,10 @@ type QueryRightsprodVoucherResponse struct {
 	AvailableAmount *string `json:"available_amount,omitempty" xml:"available_amount,omitempty"`
 	// 权益实例状态
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// 过期时间
+	ExpireTime *string `json:"expire_time,omitempty" xml:"expire_time,omitempty"`
+	// 生效时间
+	EffectTime *string `json:"effect_time,omitempty" xml:"effect_time,omitempty"`
 }
 
 func (s QueryRightsprodVoucherResponse) String() string {
@@ -1244,6 +1248,16 @@ func (s *QueryRightsprodVoucherResponse) SetAvailableAmount(v string) *QueryRigh
 
 func (s *QueryRightsprodVoucherResponse) SetStatus(v string) *QueryRightsprodVoucherResponse {
 	s.Status = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetExpireTime(v string) *QueryRightsprodVoucherResponse {
+	s.ExpireTime = &v
+	return s
+}
+
+func (s *QueryRightsprodVoucherResponse) SetEffectTime(v string) *QueryRightsprodVoucherResponse {
+	s.EffectTime = &v
 	return s
 }
 
@@ -1377,7 +1391,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.1.11"),
+				"sdk_version":      tea.String("1.1.12"),
 				"_prod_code":       tea.String("GESAAS_SPI"),
 				"_prod_channel":    tea.String("default"),
 			}
